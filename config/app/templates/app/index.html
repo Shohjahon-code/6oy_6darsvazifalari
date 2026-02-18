@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Service Center</title>
+  </head>
+  <body>
+    
+    
+    <hr>
+    <h1 style="color: aqua;"><a href="{% url 'home'%}">home</a></h1>
+    <hr>
+  
+
+    {% for servise_category in servise_categories %}
+    <ul>
+      <li>
+        <a href="{% url 'by_category' servise_category.pk %}">
+          {{ servise_category.title }}
+        </a>
+      </li>
+    </ul>
+    {% endfor %}
+
+
+    
+
+    {% for mechanic in mechanics %}
+    <ul>
+      <li>
+        <a href="{% url 'by_mechanic' mechanic.pk %}">
+          {{ mechanic.full_name }}
+        </a>
+
+        {% if mechanic.experience_year >= 3 %}
+        {% endif %}
+      </li>
+    </ul>
+    {% endfor %}
+
+
+
+    {% for servise in servises %}
+    <ol>
+      <li>
+        <a href="{% url 'detail' servise.pk %}"> {{ servise.title }} </a>
+      </li>
+      <li>Description: {{ servise.description }}</li>
+      <li>Price: {{ servise.price }}</li>
+      <li>Duration: {{ servise.duration }}</li>
+      <li>Created: {{ servise.created_at }}</li>
+      <li>Updated: {{ servise.updated_at }}</li>
+      <li>Available: {{ servise.is_available }}</li>
+      <li>Category: {{ servise.category }}</li>
+      <li>Mechanic: {{ servise.mechanic }}</li>
+
+      {% endfor %}
+
+  
+  </body>
+</html>
